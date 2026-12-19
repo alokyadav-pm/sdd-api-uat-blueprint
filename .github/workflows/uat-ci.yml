@@ -1,0 +1,12 @@
+name: Automated UAT & Contract Gate
+on: [push, pull_request]
+jobs:
+  uat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run OpenAPI Contract & UAT Suite
+        run: python tests/uat_contract_check.py

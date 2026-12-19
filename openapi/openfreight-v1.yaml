@@ -1,0 +1,17 @@
+openapi: 3.1.0
+info:
+  title: OpenFreight Synthetic Shipping API
+  version: 1.0.0
+paths:
+  /v1/shipments/quote:
+    post:
+      summary: Calculate deterministic shipping quote and SLA
+      responses:
+        "200": { description: Quote calculated }
+        "400": { description: INVALID_WEIGHT }
+        "422": { description: UNSUPPORTED_CORRIDOR }
+  /v1/shipments/{shipment_id}/track:
+    get:
+      summary: Retrieve synthetic tracking milestones
+      responses:
+        "200": { description: Milestone timeline }
