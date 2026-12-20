@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SDD API & Automated UAT Contract Gate Report (v2.0.0)</title>
+<title>SDD API & Automated UAT Contract Gate Report (v2.2.0)</title>
 <style>
   :root { --bg:#0b1117; --card:#121b26; --border:#223042; --text:#e6edf3; --muted:#8b9bb0; --accent:#38bdf8; --ok:#22c55e; --crit:#ef4444; }
   * { box-sizing:border-box; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
@@ -25,17 +25,20 @@
 </style>
 </head>
 <body>
+<nav id="portfolio-nav" style="max-width:1100px;margin:12px auto 0;padding:8px 14px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;"><a href="https://alokyadav-pm.github.io/agentic-payment-orchestration-control-plane/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">RailPilot</a><a href="https://alokyadav-pm.github.io/ai-eval-gate-starter/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Eval Gate</a><a href="https://alokyadav-pm.github.io/ai-unit-economics-model/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">AI Unit Economics</a><a href="https://alokyadav-pm.github.io/mcp-agent-boundary-lab/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">MCP Governance</a><a href="https://alokyadav-pm.github.io/banking-cyber-defence-control-centre/" style="padding:5px 10px;border-radius:6px;color:#cbd5e1;text-decoration:none;border:1px solid transparent;">Banking Cyber Defence</a><a href="https://alokyadav-pm.github.io/sdd-api-uat-blueprint/" style="padding:5px 10px;border-radius:6px;background:#1e3a8a;color:#f8fafc;font-weight:600;text-decoration:none;border:1px solid #3b82f6;">SDD & UAT</a><a href="https://github.com/alokyadav-pm" target="_blank" rel="noopener" style="padding:5px 10px;border-radius:6px;color:#38bdf8;text-decoration:none;margin-left:auto;">GitHub Profile &#8599;</a></nav>
+
 <div class="wrap">
   <header>
     <div>
       <h1>SDD API & Automated UAT Release Gate</h1>
-      <div class="sub">End-to-End Traceability: Business Requirement → OpenAPI 3.1 Contract → CI Acceptance Test (v2.0.0)</div>
+      <div class="sub">End-to-End Traceability: Business Requirement → OpenAPI 3.1 Contract → CI Acceptance Test (v2.2.0)</div>
     </div>
     <span id="gate" class="pill ok">RELEASE GATE: APPROVED (5/5 PASS)</span>
   </header>
 
   <div class="btns">
-    <button class="active" onclick="render('pass', this)">Release v2.0.0 — Clean Contract (APPROVED)</button>
+    <button class="active" onclick="render('pass', this)">Release v2.0.0 — Existing Contract (APPROVED)</button>
+    <button onclick="render('compat', this)">Release v2.0.1 — Backward-Compatible Additive Field (APPROVED)</button>
     <button onclick="render('fail', this)">Candidate v2.1.0-rc1 — Breaking Schema Drift (BLOCKED)</button>
   </div>
 
@@ -49,7 +52,7 @@
 
 <footer id="deployment-provenance-footer" style="max-width:1100px;margin:24px auto 32px;padding:14px 18px;background:#0f172a;border:1px solid #1e293b;border-radius:10px;color:#94a3b8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:12px;line-height:1.6;">
   <div style="display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between;align-items:center;">
-    <div><strong style="color:#e2e8f0;">Release:</strong> v2.1.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
+    <div><strong style="color:#e2e8f0;">Release:</strong> v2.2.0 &middot; <strong style="color:#e2e8f0;">Updated:</strong> 2026-12-20</div>
     <div><strong style="color:#e2e8f0;">Execution Mode:</strong> Static CI UAT Report (OpenAPI 3.1 + 5/5 Automated Acceptance Checks)</div>
     <div><strong style="color:#e2e8f0;">Dataset / Scope:</strong> Synthetic Enterprise API Contract & UAT Traceability Matrix</div>
     <div style="display:flex;gap:14px;flex-wrap:wrap;">
@@ -70,6 +73,16 @@ const RUNS = {
       ["REQ-API-03", "Eliminate opaque 500s on invalid payloads", "RFC 7807 structured 422 error schema", "Missing field returns structured 422", "PASS"],
       ["REQ-API-04", "Protect partner SLA under burst traffic", "Rate-limit headers (X-RateLimit-Remaining)", "Throttle returns 429 + Retry-After", "PASS"],
       ["REQ-API-05", "Eliminate manual QA sign-off bottlenecks", "Automated CI HTML UAT artifact", "uat-gate.yml exits 0", "PASS"]
+    ]
+  },
+  compat: {
+    gate: ["RELEASE GATE: APPROVED (5/5 PASS · BACKWARD COMPATIBLE)", "ok"],
+    rows: [
+      ["REQ-API-01", "Prevent silent partner integration breaks", "ADDITIVE: optional field merchant_category_code added", "Backward-compatibility diff == SAFE", "PASS"],
+      ["REQ-API-02", "Prevent duplicate charges on network retries", "Mandatory Idempotency-Key header preserved", "Duplicate POST returns cached 200", "PASS"],
+      ["REQ-API-03", "Eliminate opaque 500s on invalid payloads", "RFC 7807 structured 422 error schema", "Missing field returns structured 422", "PASS"],
+      ["REQ-API-04", "Protect partner SLA under burst traffic", "Rate-limit headers (X-RateLimit-Remaining)", "Throttle returns 429 + Retry-After", "PASS"],
+      ["REQ-API-05", "Eliminate manual QA sign-off bottlenecks", "Automated CI HTML UAT artifact", "uat-gate.yml exits 0 (non-breaking)", "PASS"]
     ]
   },
   fail: {
